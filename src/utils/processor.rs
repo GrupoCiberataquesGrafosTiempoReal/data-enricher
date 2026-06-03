@@ -4,7 +4,7 @@ use rdkafka::consumer::{Consumer, StreamConsumer, CommitMode};
 use rdkafka::producer::{FutureProducer, FutureRecord};
 use serde_json::{json, Value};
 use std::time::{Instant, Duration};
-use anyhow::anyhow;
+use anyhow::{anyhow, Result, Error};
 use futures::future::join_all;
 use crate::utils::inference::Client;
 use crate::interface::summary::{create_summary, print_summary};
@@ -15,7 +15,7 @@ pub async fn process_batch(
     client: &Client,
     batch: &mut Vec<BorrowedMessage<'_>>,
     out_topic: &str,
-) -> anyhow::Result<()> {
+) -> Result<()> {
     let start = Instant::now();
 
     let futures = batch.iter().map(|message| {
@@ -46,7 +46,7 @@ pub async fn process_batch(
             .await
             .map_err(|(err, _)| anyhow!("Kafka send error: {}", err))?;
         
-            Ok::<(), anyhow::Error>(())
+            Ok::<(), Error>(())
         }
     });
 
