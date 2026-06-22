@@ -117,8 +117,8 @@ fn event(raw: &Value, response: &Value) -> Value {
         "service": raw["service"],
         "ts": raw["ts"],
         "uid": raw["uid"],
-        "label_tactic": response["label_tactic"],
-        "label_technique": response["label_technique"],
-        "label_binary": response["label_binary"],
+        "label_binary": response["es_ataque"],
+        "label_tactic": response["tactic"],
+        "confidence": response["confianza"],
     })
 }
